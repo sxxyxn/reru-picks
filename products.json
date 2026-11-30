@@ -3,6 +3,7 @@
   "products": [
     {
       "id": "tissue-rack-3tier",
+      "num": 4,
       "name": "무타공 벽걸이형 3단 휴지걸이",
       "option": "크림 화이트 · 1개",
       "price": 15840,
@@ -15,6 +16,7 @@
     },
     {
       "id": "spray-mop",
+      "num": 3,
       "name": "코멧 스프레이 밀대걸레 + 극세사 패드 5개",
       "option": "밀대걸레 1개 + 패드 5개",
       "price": 9820,
@@ -27,6 +29,7 @@
     },
     {
       "id": "pantry-box",
+      "num": 2,
       "name": "코멧 홈 심플한 리빙박스 팬트리 정리함 L 4개",
       "option": "화이트 · 4개",
       "price": 13890,
@@ -39,6 +42,7 @@
     },
     {
       "id": "hand-squeegee",
+      "num": 1,
       "name": "코멧 홈 욕실 물기제거 미니 핸드 스퀴지 4개",
       "option": "화이트 · 4개",
       "price": 2990,

@@ -137,6 +137,17 @@
     background:#F7F3EC;border:1px solid #F1EBE2;
   }
   .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .numbadge{
+    position:absolute;left:6px;top:6px;z-index:2;
+    display:inline-flex;align-items:center;gap:2px;
+    padding:4px 8px 4px 7px;border-radius:999px;
+    background:var(--accent);color:#fff;
+    font-size:13.5px;font-weight:900;line-height:1;letter-spacing:-.02em;
+    border:1.5px solid rgba(255,255,255,.92);
+    box-shadow:0 3px 10px rgba(226,63,19,.38);
+    font-variant-numeric:tabular-nums;
+  }
+  .numbadge i{font-style:normal;font-size:9.5px;font-weight:800;opacity:.95;letter-spacing:.02em}
   .body{flex:1;min-width:0;display:flex;flex-direction:column}
   .meta{display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
   .tag{font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--pill);color:#7A7269;letter-spacing:.02em}
@@ -180,7 +191,7 @@
     <div class="avatar" aria-hidden="true">🫧</div>
     <h1 class="name">도돌이표</h1>
     <p class="handle">@reru__n</p>
-    <p class="bio">자취·살림 꿀템 직접 써보고 올림 🫧<br>영상 속 제품은 아래에서 찾으면 돼</p>
+    <p class="bio">자취·살림 꿀템 직접 써보고 올림 🫧<br>영상 속 제품 번호 👉 아래에서 검색!</p>
     <div class="links">
       <a class="btn threads" href="https://www.threads.com/@reru__n" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.6 24h-.2c-3.3-.1-5.9-1.3-7.6-3.5C3.2 18.4 2.3 15.6 2.3 12s.9-6.4 2.5-8.5C6.5 1.3 9.1.1 12.4 0h.2c2.6.1 4.8 1 6.5 2.6 1.4 1.3 2.4 3 2.9 5l-2.3.6c-.8-3-3-5.6-7.1-5.8-2.5 0-4.5.9-5.7 2.5-1.2 1.5-1.8 3.6-1.8 6.2s.6 4.7 1.8 6.2c1.2 1.6 3.2 2.5 5.7 2.5 2.4-.1 4-1 4.8-2.6.6-1.2.6-2.7.1-3.8-.3.5-.6.9-1 1.3-1.1 1.1-2.6 1.7-4.3 1.7-1.3 0-2.5-.4-3.4-1.1-1-.8-1.6-1.9-1.6-3.2 0-1.4.6-2.6 1.8-3.5 1.1-.8 2.5-1.2 4.1-1.2.5 0 1 0 1.5.1-.1-1.1-.5-1.9-1.2-2.5-.7-.6-1.7-.9-2.8-.9-1.9 0-3.3 1-3.6 2.8l-2.4-.5c.5-2.9 2.9-4.6 6-4.6 3 0 5.1 1.8 5.3 4.9.4.1.7.2 1.1.3 1.9.6 3.2 1.6 3.9 3 .8 1.6.9 3.6.1 5.4-.9 2-2.8 3.4-5.3 3.9-.6.2-1.4.3-2.1.3zm.6-10.7c-.4 0-.8 0-1.2.1-.9.1-1.6.4-2.1.8-.5.3-.7.8-.7 1.3s.3.9.7 1.2c.4.3 1 .5 1.7.5 1.2 0 2.2-.4 2.9-1.2.6-.6.9-1.4 1-2.4-.8-.2-1.6-.3-2.3-.3z"/></svg>
@@ -202,7 +213,7 @@
   <div class="toolbar" id="toolbar">
     <div class="search" id="searchBox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="상품명 검색 (예: 휴지걸이, 걸레)" aria-label="상품 검색">
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="상품 번호(예: 4) 또는 상품명 검색..." aria-label="상품 번호 또는 상품명 검색">
       <button class="clear" id="clear" type="button" aria-label="검색어 지우기">✕</button>
     </div>
     <div class="chips" id="chips" role="tablist" aria-label="카테고리"></div>
@@ -243,6 +254,14 @@
     });
   }
 
+  // "4", "04", "4번", "#4", "No.4" → 4 (순수 숫자 입력이면 번호 검색으로 처리)
+  function parseNum(raw) {
+    var s = String(raw == null ? "" : raw).trim().toLowerCase().replace(/\s+/g, "");
+    if (!s) return null;
+    s = s.replace(/^no\.?/, "").replace(/^#/, "").replace(/번$/, "").replace(/호$/, "").replace(/번$/, "");
+    return /^\d{1,3}$/.test(s) ? parseInt(s, 10) : null;
+  }
+
   function haystack(p) {
     var parts = [p.name, p.option || "", p.category || ""].concat(p.keywords || []).concat(p.badge || "");
     return parts.join(" ").toLowerCase();
@@ -265,8 +284,10 @@
       badges += '<span class="' + cls + '">' + esc(p.badge) + "</span>";
     }
     if (p.category) badges += '<span class="tag">' + esc(p.category) + "</span>";
-    return '<a class="card" href="' + esc(p.url) + '" target="_blank" rel="noopener sponsored" aria-label="' + esc(p.name) + ' 쿠팡에서 보기">' +
-      '<div class="thumb"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async"></div>' +
+    var numLabel = p.num ? p.num + "번 " : "";
+    var numBadge = p.num ? '<span class="numbadge"><i>No.</i>' + esc(p.num) + "</span>" : "";
+    return '<a class="card" href="' + esc(p.url) + '" target="_blank" rel="noopener sponsored" aria-label="' + esc(numLabel + p.name) + ' 쿠팡에서 보기">' +
+      '<div class="thumb">' + numBadge + '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async"></div>' +
       '<div class="body">' +
         '<div class="meta">' + badges + "</div>" +
         '<p class="pname">' + esc(p.name) + "</p>" +
@@ -280,25 +301,29 @@
   }
 
   function apply() {
-    var q = state.q.trim().toLowerCase();
+    var raw = state.q.trim();
+    var num = parseNum(raw);
+    var q = raw.toLowerCase();
     var out = state.items.filter(function (p) {
+      // 번호 검색은 카테고리 선택과 상관없이 해당 번호 하나만 정확히 찾는다.
+      if (raw && num !== null) return Number(p.num) === num;
       var okCat = state.cat === "전체" || p.category === state.cat;
       if (!okCat) return false;
-      if (!q) return true;
+      if (!raw) return true;
       return haystack(p).indexOf(q) !== -1;
     });
 
     if (!out.length) {
       $cards.innerHTML = '<div class="empty"><span class="big">🔍</span>' +
-        (state.items.length ? "찾는 상품이 없어.<br>다른 검색어로 찾아봐 (예: 욕실, 걸레, 수납)" : "아직 등록된 상품이 없어.") + "</div>";
+        (state.items.length ? "찾는 상품이 없어.<br>번호(예: 4)나 상품명(예: 걸레, 수납)으로 찾아봐" : "아직 등록된 상품이 없어.") + "</div>";
     } else {
       $cards.innerHTML = out.map(cardHTML).join("");
     }
 
     var label = state.cat === "전체" ? "전체" : state.cat;
-    $count.innerHTML = (q ? '"' + esc(state.q.trim()) + '" 검색 결과 ' : label + " ") +
-      "<b>" + out.length + "</b>개";
-    $sort.textContent = out.length && !q ? "새로 담은 순" : "";
+    var head = !raw ? label + " " : (num !== null ? num + "번 검색 결과 " : '"' + esc(raw) + '" 검색 결과 ');
+    $count.innerHTML = head + "<b>" + out.length + "</b>개";
+    $sort.textContent = out.length ? "최신 번호순" : "";
   }
 
   $q.addEventListener("input", function () {
@@ -334,7 +359,12 @@
   fetch("products.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) {
-      state.items = (data.products || []).slice();
+      // 번호가 고정이라 새 상품이 붙어도 기존 번호는 밀리지 않는다. 화면은 최신 번호(4→3→2→1)부터.
+      state.items = (data.products || []).slice().sort(function (a, b) {
+        var na = Number(a.num), nb = Number(b.num);
+        if (isFinite(na) && isFinite(nb) && na !== nb) return nb - na;
+        return 0;
+      });
       renderChips();
       apply();
     })
