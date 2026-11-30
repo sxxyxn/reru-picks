@@ -10,8 +10,17 @@
       "image": "images/tissue_rack_3tier.png",
       "url": "https://link.coupang.com/a/i6DvmANt6a",
       "category": "욕실",
-      "keywords": ["휴지걸이", "화장실", "무타공", "3단", "선반", "수납", "곽티슈", "롤휴지"],
-      "badge": "로켓배송",
+      "keywords": [
+        "휴지걸이",
+        "화장실",
+        "무타공",
+        "3단",
+        "선반",
+        "수납",
+        "곽티슈",
+        "롤휴지"
+      ],
+      "badge": "판매자로켓",
       "added": "2026-12-01"
     },
     {
@@ -23,8 +32,15 @@
       "image": "images/spray_mop_1000x1000ex.jpg",
       "url": "https://link.coupang.com/a/i6hvKer8eG",
       "category": "청소",
-      "keywords": ["밀대걸레", "스프레이", "극세사", "패드", "바닥청소", "물걸레"],
-      "badge": "",
+      "keywords": [
+        "밀대걸레",
+        "스프레이",
+        "극세사",
+        "패드",
+        "바닥청소",
+        "물걸레"
+      ],
+      "badge": "로켓배송",
       "added": "2026-11-30"
     },
     {
@@ -36,8 +52,14 @@
       "image": "images/pantry_box_1000x1000ex.jpg",
       "url": "https://link.coupang.com/a/i5EVcdoD24",
       "category": "정리·수납",
-      "keywords": ["리빙박스", "팬트리", "정리함", "수납박스", "펜트리"],
-      "badge": "",
+      "keywords": [
+        "리빙박스",
+        "팬트리",
+        "정리함",
+        "수납박스",
+        "펜트리"
+      ],
+      "badge": "로켓배송",
       "added": "2026-11-30"
     },
     {
@@ -49,8 +71,15 @@
       "image": "images/squeegee_1000x1000ex.jpg",
       "url": "https://link.coupang.com/a/i5gTgNdk5Y",
       "category": "욕실",
-      "keywords": ["스퀴지", "물기제거", "욕실", "거울", "유리", "미니"],
-      "badge": "",
+      "keywords": [
+        "스퀴지",
+        "물기제거",
+        "욕실",
+        "거울",
+        "유리",
+        "미니"
+      ],
+      "badge": "로켓배송",
       "added": "2026-11-30"
     }
   ]

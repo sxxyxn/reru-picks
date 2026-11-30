@@ -152,6 +152,7 @@
   .meta{display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
   .tag{font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--pill);color:#7A7269;letter-spacing:.02em}
   .tag.rocket{background:#E9F2FF;color:#2A63B8}
+  .tag.sellerrocket{background:#F1F7FF;color:#2A63B8;box-shadow:inset 0 0 0 1px #C9DDF7}
   .pname{
     font-size:14px;font-weight:600;letter-spacing:-.01em;margin:0;color:var(--ink);
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;
@@ -280,7 +281,7 @@
   function cardHTML(p) {
     var badges = "";
     if (p.badge) {
-      var cls = /로켓/.test(p.badge) ? "tag rocket" : "tag";
+      var cls = /판매자로켓/.test(p.badge) ? "tag sellerrocket" : (/로켓/.test(p.badge) ? "tag rocket" : "tag");
       badges += '<span class="' + cls + '">' + esc(p.badge) + "</span>";
     }
     if (p.category) badges += '<span class="tag">' + esc(p.category) + "</span>";
