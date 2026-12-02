@@ -1,6 +1,30 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "products": [
+    {
+      "id": "rotating-tray-large",
+      "num": 5,
+      "name": "코멧 미끄럼방지 다용도 회전 트레이 대형",
+      "option": "화이트 · 1개",
+      "price": 10990,
+      "image": "images/rotating_tray_large.jpg",
+      "url": "https://link.coupang.com/a/i8iv1EjicS",
+      "category": "정리·수납",
+      "keywords": [
+        "회전트레이",
+        "회전 트레이",
+        "양념통",
+        "양념통정리",
+        "찬장",
+        "냉장고",
+        "정리",
+        "수납",
+        "360도",
+        "미끄럼방지"
+      ],
+      "badge": "로켓배송",
+      "added": "2026-12-02"
+    },
     {
       "id": "tissue-rack-3tier",
       "num": 4,
