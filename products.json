@@ -1,6 +1,32 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "products": [
+    {
+      "id": "mesh-net-65x45",
+      "num": 6,
+      "name": "인테리어 메쉬 망 65x45cm",
+      "option": "화이트 · 1개",
+      "price": 7200,
+      "image": "images/mesh_net_65x45.jpg",
+      "url": "https://link.coupang.com/a/i9BEP4u6r6",
+      "category": "정리·수납",
+      "keywords": [
+        "메쉬망",
+        "메쉬 망",
+        "철망",
+        "철제망",
+        "선반",
+        "수납",
+        "정리",
+        "빨래바구니",
+        "벽걸이",
+        "칸막이",
+        "신발정리",
+        "인테리어"
+      ],
+      "badge": "로켓배송",
+      "added": "2026-12-03"
+    },
     {
       "id": "rotating-tray-large",
       "num": 5,
