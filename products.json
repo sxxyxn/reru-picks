@@ -2,6 +2,31 @@
   "updated": "2026-12-03",
   "products": [
     {
+      "id": "tension-rod-13mm",
+      "num": 7,
+      "name": "썬데코 13mm 스프링식 압축봉",
+      "option": "화이트 · 4호(70~120cm)",
+      "price": 2200,
+      "image": "images/item7_thumb.jpg",
+      "url": "https://link.coupang.com/a/jazQJPDfcO",
+      "category": "정리·수납",
+      "keywords": [
+        "압축봉",
+        "스프링식 압축봉",
+        "커튼봉",
+        "수납",
+        "정리",
+        "무타공",
+        "냉장고정리",
+        "수납장",
+        "싱크대",
+        "신발장",
+        "썬데코"
+      ],
+      "badge": "로켓배송",
+      "added": "2026-12-03"
+    },
+    {
       "id": "mesh-net-65x45",
       "num": 6,
       "name": "인테리어 메쉬 망 65x45cm",
