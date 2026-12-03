@@ -2,6 +2,32 @@
   "updated": "2026-12-03",
   "products": [
     {
+      "id": "double-zipper-bag-100",
+      "num": 8,
+      "name": "코멧 더블 지퍼백 중형 50매 + 대형 50매 (100개입)",
+      "option": "중형 20x25cm 50매 + 대형 25x30cm 50매",
+      "price": 9890,
+      "image": "images/item8_thumb.jpg",
+      "url": "https://link.coupang.com/a/ja8jhdjcg8",
+      "category": "정리·수납",
+      "keywords": [
+        "지퍼백",
+        "더블지퍼백",
+        "더블 지퍼백",
+        "코멧",
+        "보관팩",
+        "지퍼팩",
+        "냉동실정리",
+        "채소보관",
+        "소분",
+        "냉동보관",
+        "일회용기",
+        "주방정리"
+      ],
+      "badge": "로켓배송",
+      "added": "2026-12-03"
+    },
+    {
       "id": "tension-rod-13mm",
       "num": 7,
       "name": "썬데코 13mm 스프링식 압축봉",
