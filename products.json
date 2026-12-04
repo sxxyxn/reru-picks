@@ -1,6 +1,36 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "products": [
+    {
+      "id": "magnet-hook-6",
+      "num": 9,
+      "name": "코멧 강력한 고리자석, 6개",
+      "option": "6개",
+      "price": 5840,
+      "image": "images/item9_thumb.jpg",
+      "url": "https://link.coupang.com/a/jciTwy8E3w",
+      "category": "정리·수납",
+      "keywords": [
+        "고리자석",
+        "자석후크",
+        "자석 후크",
+        "자석걸이",
+        "자석 걸이",
+        "고리 자석",
+        "자석",
+        "후크",
+        "걸이",
+        "현관문",
+        "냉장고",
+        "주방수납",
+        "무타공",
+        "코멧",
+        "9",
+        "9번"
+      ],
+      "badge": "로켓배송",
+      "added": "2026-12-04"
+    },
     {
       "id": "double-zipper-bag-100",
       "num": 8,
