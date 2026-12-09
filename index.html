@@ -42,8 +42,20 @@
   }
   .wrap{max-width:520px;margin:0 auto;padding:0 18px calc(40px + env(safe-area-inset-bottom))}
 
+  /* ── affiliate disclosure banner ──────── */
+  .disclosure{
+    display:flex;gap:10px;align-items:flex-start;
+    margin:14px 0 0;padding:14px 16px;border-radius:14px;
+    background:linear-gradient(115deg,#FFF3D6 0%,#FFE6BC 100%);
+    border:1.5px solid #EFC26A;
+    color:#7A4700;font-size:15px;font-weight:700;line-height:1.5;
+    letter-spacing:-.01em;word-break:keep-all;text-align:left;
+    box-shadow:0 4px 14px rgba(190,140,40,.13);
+  }
+  .disclosure .ico{flex:0 0 auto;font-size:16px;line-height:1.45}
+
   /* ── header ───────────────────────────── */
-  header.profile{padding:38px 0 22px;text-align:center}
+  header.profile{padding:26px 0 22px;text-align:center}
   .avatar{
     width:82px;height:82px;border-radius:50%;margin:0 auto 14px;
     display:flex;align-items:center;justify-content:center;
@@ -187,6 +199,11 @@
 </head>
 <body>
 <div class="wrap">
+
+  <div class="disclosure" role="note">
+    <span class="ico" aria-hidden="true">🤝</span>
+    <span>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+  </div>
 
   <header class="profile">
     <div class="avatar" aria-hidden="true">🫧</div>
