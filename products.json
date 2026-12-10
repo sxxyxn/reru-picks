@@ -1,6 +1,36 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "products": [
+    {
+      "id": "ring-laundry-clip-24",
+      "num": 15,
+      "name": "꼬사 고리형 빨래집게 3종, 혼합, 24개",
+      "option": "3종 혼합 · 24개",
+      "price": 5880,
+      "image": "images/item15_thumb.jpg",
+      "url": "https://link.coupang.com/a/jmgomROcFg",
+      "category": "정리·수납",
+      "keywords": [
+        "빨래집게",
+        "고리형 빨래집게",
+        "고리형빨래집게",
+        "집게",
+        "걸이집게",
+        "걸이 집게",
+        "수건걸이",
+        "양말집게",
+        "양말 집게",
+        "모자걸이",
+        "고리",
+        "후크",
+        "빨래",
+        "꼬사",
+        "24개",
+        "15"
+      ],
+      "badge": "로켓배송",
+      "added": "2026-12-10"
+    },
     {
       "id": "adhesive-mini-caster-wheel-4",
       "num": 14,
