@@ -311,7 +311,7 @@
         '<p class="pname">' + esc(p.name) + "</p>" +
         (p.option ? '<p class="opt">' + esc(p.option) + "</p>" : "") +
         '<div class="bottom">' +
-          '<div class="price">' + won(p.price) + "<small>원</small></div>" +
+          (p.priceText ? '<div class="price">' + esc(p.priceText) + "</div>" : '<div class="price">' + won(p.price) + "<small>원</small></div>") +
           '<div class="cta">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></div>' +
         "</div>" +
       "</div>" +
